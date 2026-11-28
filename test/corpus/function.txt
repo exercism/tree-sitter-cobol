@@ -1,0 +1,81 @@
+====================================
+intrinsic functions, ** and reference modification of a function result
+====================================
+       identification division.
+       program-id. a.
+       procedure division.
+           compute x = function sqrt(a ** 2 + b ** 2).
+           compute y = length(trim(z)).
+           display function reverse(function trim(z))(1:1).
+           unstring function trim(z) delimited by "," into a b.
+---
+
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (procedure_division
+      (compute_statement
+        (arithmetic_x
+          (qualified_word
+            (WORD)))
+        (expr
+          (function_
+            (WORD)
+            (func_args
+              (add_exp
+                (pow_exp
+                  (qualified_word
+                    (WORD))
+                  (number
+                    (integer)))
+                (pow_exp
+                  (qualified_word
+                    (WORD))
+                  (number
+                    (integer))))))))
+      (period)
+      (compute_statement
+        (arithmetic_x
+          (qualified_word
+            (WORD)))
+        (expr
+          (LENGTH)
+          (func_args
+            (qualified_word
+              (WORD))
+            (subref
+              (qualified_word
+                (WORD))))))
+      (period)
+      (display_statement
+        (function_
+          (WORD)
+          (func_args
+            (function_
+              (WORD)
+              (func_args
+                (qualified_word
+                  (WORD)))))
+          (func_refmod
+            (number
+              (integer))
+            (number
+              (integer)))))
+      (period)
+      (unstring_statement
+        (function_
+          (WORD)
+          (func_args
+            (qualified_word
+              (WORD))))
+        (unstring_delimited
+          (unstring_delimited_item
+            (string)))
+        (unstring_into_item
+          (qualified_word
+            (WORD)))
+        (unstring_into_item
+          (qualified_word
+            (WORD))))
+      (period))))

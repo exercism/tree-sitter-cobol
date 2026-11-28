@@ -1,0 +1,29 @@
+====================================
+program-id without identification division header
+====================================
+       program-id. a.
+       procedure division.
+           display "a".
+---
+
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (procedure_division
+      (display_statement
+        (string))
+      (period))))
+
+====================================
+program-id is recursive
+====================================
+       identification division.
+       program-id. a is recursive.
+---
+
+(start
+  (program_definition
+    (identification_division
+      (program_name)
+      (is_recursive))))

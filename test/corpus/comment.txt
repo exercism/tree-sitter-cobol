@@ -5,6 +5,39 @@ aaaaaa identification division.
 aaaaaa program-id. a.  ,,, ;;;                                          aaaaa
       *aaaa
 ---
+
+(start
+  (program_definition
+    (identification_division
+      (program_name)))
+  (comment))
+
+====================================
+code past column 72 when the sequence area is blank
+====================================
+       identification division.
+       program-id. a.
+       procedure division.
+           display "a very long line that runs past column seventy-two" "b".
+---
+
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (procedure_division
+      (display_statement
+        (string)
+        (string))
+      (period))))
+
+====================================
+comment past column 72 when the sequence area is used
+====================================
+000100 identification division.
+000200 program-id. a.                                                   AB1234
+---
+
 (start
   (program_definition
     (identification_division

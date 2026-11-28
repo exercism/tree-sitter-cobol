@@ -140,3 +140,50 @@ computational
           (usage_clause
             (COMPUTATIONAL)))))
     (procedure_division)))
+
+====================================
+underscores in names, constants, float-short and a missing last period
+====================================
+       identification division.
+       program-id. a.
+       data division.
+       working-storage section.
+       01 ws-white_queen pic x(9).
+       01 ten-points constant 10.
+       01 ws-x usage float-short.
+       01 ws-y pic 9 value 0
+       procedure division.
+---
+
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (data_division
+      (working_storage_section
+        (data_description
+          (level_number)
+          (entry_name)
+          (picture_clause
+            (picture_x)))
+        (data_description
+          (constant_entry
+            (level_number)
+            (WORD)
+            (number
+              (integer))))
+        (data_description
+          (level_number)
+          (entry_name)
+          (usage_clause
+            (FLOAT_SHORT)))
+        (data_description
+          (level_number)
+          (entry_name)
+          (picture_clause
+            (picture_9))
+          (value_clause
+            (value_item
+              (number
+                (integer)))))))
+    (procedure_division)))

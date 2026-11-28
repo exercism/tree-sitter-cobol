@@ -1,5 +1,6 @@
 #include <tree_sitter/parser.h>
 #include <wctype.h>
+#include <stdlib.h>
 
 enum TokenType {
     WHITE_SPACES,
@@ -10,8 +11,17 @@ enum TokenType {
     multiline_string,
 };
 
+// Exercism's COBOL track runs GnuCOBOL, and students often write code past
+// column 72. If a line has text in its sequence area (columns 1 to 6), the
+// scanner treats column 73 onwards as a comment, as the standard says. If the
+// sequence area is blank, the text past column 72 is code.
+typedef struct {
+    bool sequence_area_used;
+} Scanner;
+
 void *tree_sitter_COBOL_external_scanner_create() {
-    return NULL;
+    Scanner *scanner = calloc(1, sizeof(Scanner));
+    return scanner;
 }
 
 static bool is_white_space(int c) {
@@ -90,6 +100,7 @@ static bool start_with_word( TSLexer *lexer, char *words[], int number_of_words)
 
 bool tree_sitter_COBOL_external_scanner_scan(void *payload, TSLexer *lexer,
                                             const bool *valid_symbols) {
+    Scanner *scanner = (Scanner *)payload;
     if(lexer->lookahead == 0) {
         return false;
     }
@@ -97,6 +108,9 @@ bool tree_sitter_COBOL_external_scanner_scan(void *payload, TSLexer *lexer,
     if(valid_symbols[WHITE_SPACES]) {
         if(is_white_space(lexer->lookahead)) {
             while(is_white_space(lexer->lookahead)) {
+                if(lexer->lookahead == '\n') {
+                    scanner->sequence_area_used = false;
+                }
                 lexer->advance(lexer, true);
             }
             lexer->result_symbol = WHITE_SPACES;
@@ -106,9 +120,16 @@ bool tree_sitter_COBOL_external_scanner_scan(void *payload, TSLexer *lexer,
     }
 
     if(valid_symbols[LINE_PREFIX_COMMENT] && lexer->get_column(lexer) <= 5) {
-        while(lexer->get_column(lexer) <= 5) {
+        bool used = false;
+        while(lexer->get_column(lexer) <= 5 && lexer->lookahead != 0) {
+            if(lexer->lookahead == '\n') {
+                used = false;
+            } else if(lexer->lookahead != ' ' && lexer->lookahead != '\t' && lexer->lookahead != '\r') {
+                used = true;
+            }
             lexer->advance(lexer, true);
         }
+        scanner->sequence_area_used = used;
         lexer->result_symbol = LINE_PREFIX_COMMENT;
         lexer->mark_end(lexer);
         return true;
@@ -131,7 +152,7 @@ bool tree_sitter_COBOL_external_scanner_scan(void *payload, TSLexer *lexer,
         }
     }
 
-    if(valid_symbols[LINE_SUFFIX_COMMENT]) {
+    if(valid_symbols[LINE_SUFFIX_COMMENT] && scanner->sequence_area_used) {
         if(lexer->get_column(lexer) >= 72) {
             while(lexer->lookahead != '\n' && lexer->lookahead != 0) {
                 lexer->advance(lexer, true);
@@ -197,11 +218,16 @@ bool tree_sitter_COBOL_external_scanner_scan(void *payload, TSLexer *lexer,
 }
 
 unsigned tree_sitter_COBOL_external_scanner_serialize(void *payload, char *buffer) {
-    return 0;
+    Scanner *scanner = (Scanner *)payload;
+    buffer[0] = scanner->sequence_area_used;
+    return 1;
 }
 
 void tree_sitter_COBOL_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
+    Scanner *scanner = (Scanner *)payload;
+    scanner->sequence_area_used = length > 0 && buffer[0];
 }
 
 void tree_sitter_COBOL_external_scanner_destroy(void *payload) {
+    free(payload);
 }

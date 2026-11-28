@@ -52,22 +52,30 @@ module.exports = grammar({
       //optional($.LINE_PREFIX_COMMENT),
     )),
 
-    identification_division: $ => seq(
-      $._IDENTIFICATION, $._DIVISION, '.',
-      optional(
-        seq($._PROGRAM_ID, '.',
-          $.program_name,
-          optional(choice(
-            $.as_literal,
-            $.is_initial,
-            $.is_common)),
-          '.')),
+    // GnuCOBOL lets a program leave out the IDENTIFICATION DIVISION header
+    // and start with PROGRAM-ID.
+    identification_division: $ => prec.right(seq(
+      choice(
+        seq($._IDENTIFICATION, $._DIVISION, '.', optional($._program_id_paragraph)),
+        $._program_id_paragraph
+      ),
       repeat(choice(
         $.author_section,
         $.installation_section,
         $.date_written_section,
         $.date_compiled_section,
         $.security_section)),
+    )),
+
+    _program_id_paragraph: $ => seq(
+      $._PROGRAM_ID, '.',
+      $.program_name,
+      optional(choice(
+        $.as_literal,
+        $.is_initial,
+        $.is_common,
+        $.is_recursive)),
+      '.'
     ),
 
     program_name: $ => choice(
@@ -83,6 +91,11 @@ module.exports = grammar({
     is_initial: $ => seq(
       $._IS,
       $._INITIAL
+    ),
+
+    is_recursive: $ => seq(
+      $._IS,
+      $._RECURSIVE
     ),
 
     is_common: $ => seq(
@@ -875,7 +888,9 @@ module.exports = grammar({
 
     working_storage_section: $ => seq(
       $._WORKING_STORAGE, $._SECTION, '.',
-      repeat(seq($.data_description, repeat1('.')))
+      repeat(seq($.data_description, repeat1('.'))),
+      // GnuCOBOL warns about, but accepts, a missing period after the last entry.
+      optional($.data_description)
     ),
 
     data_description: $ => choice(
@@ -905,7 +920,7 @@ module.exports = grammar({
       $.level_number,
       field('name', $.WORD),
       $._CONSTANT,
-      field('is_global', seq(optional($._IS), $.GLOBAL)),
+      field('is_global', optional(seq(optional($._IS), $.GLOBAL))),
       optional($._AS),
       $._lit_or_length,
     ),
@@ -1026,7 +1041,7 @@ module.exports = grammar({
 
     pow_exp: $ => prec.left(3, seq(
       field('left', $._exp),
-      '^',
+      choice('^', '**'),
       field('right', $._exp)
     )),
 
@@ -1036,6 +1051,7 @@ module.exports = grammar({
       seq($.LENGTH, optional($._OF), $._identifier),
       seq($.LENGTH, optional($._OF), $._basic_literal),
       seq($.LENGTH, optional($._OF), $.function_),
+      seq($.LENGTH, $.func_args),
       $._basic_literal,
       $.function_,
       $.linage_counter,
@@ -1128,7 +1144,9 @@ module.exports = grammar({
       seq($.BINARY_C_LONG, $.SIGNED),
       seq($.BINARY_C_LONG, $.UNSIGNED),
       $.BINARY_C_LONG,
-      $.NATIONAL
+      $.NATIONAL,
+      $.FLOAT_SHORT,
+      $.FLOAT_LONG
     ),
 
     sign_clause: $ => seq(
@@ -1896,7 +1914,7 @@ module.exports = grammar({
       $.FALSE,
     ),
 
-    when: $ => prec.right(repeat1(seq($._WHEN, $._evaluate_object_list))),
+    when: $ => prec.right(repeat1(seq($._WHEN, choice($.partial_expr, $._evaluate_object_list)))),
 
     _evaluate_object_list: $ => prec.right(sepBy($._evaluate_object, optional($._ALSO))),
 
@@ -1908,6 +1926,30 @@ module.exports = grammar({
     ),
 
     when_other: $ => $._WHEN_OTHER,
+
+    // GnuCOBOL accepts a comparison with no left-hand side after WHEN, such
+    // as `WHEN > 10`, which compares the EVALUATE subject.
+    partial_expr: $ => prec.left(-1, seq(
+      $._comparator,
+      $._expr_calc,
+      repeat(seq(
+        choice(
+          $.AND_LT,
+          $.AND_LE,
+          $.AND_GT,
+          $.AND_GE,
+          $.AND_EQ,
+          $.AND_NE,
+          $.OR_LT,
+          $.OR_LE,
+          $.OR_GT,
+          $.OR_GE,
+          $.OR_EQ,
+          $.OR_NE,
+        ),
+        $._expr_calc
+      ))
+    )),
 
     exit_statement: $ => prec.left(seq(
       $._EXIT,
@@ -2065,6 +2107,7 @@ module.exports = grammar({
 
     ge: $ => choice(
       seq(optional($._IS), '>='),
+      seq(optional($._IS), '>', $.OR_EQ),
       seq(optional($._IS), $._NOT, '<'),
       seq(optional($._IS), $._GREATER, optional($._THAN), optional($._OR), $._EQUAL, optional($._TO)),
       seq(optional($._IS), $._NOT_LESS, optional($._THAN)),
@@ -2072,12 +2115,16 @@ module.exports = grammar({
 
     le: $ => choice(
       seq(optional($._IS), '<='),
+      seq(optional($._IS), '<', $.OR_EQ),
       seq(optional($._IS), $._NOT, '>'),
       seq(optional($._IS), $._LESS, optional($._THAN), optional($._OR), $._EQUAL, optional($._TO)),
       seq(optional($._IS), $._NOT_GREATER, optional($._THAN)),
     ),
 
-    ne: $ => seq(optional($._IS), $._NOT_EQUAL, optional($._TO)),
+    ne: $ => choice(
+      seq(optional($._IS), $._NOT_EQUAL, optional($._TO)),
+      seq(optional($._IS), '<>'),
+    ),
 
 
     gt: $ => choice(
@@ -2230,6 +2277,7 @@ module.exports = grammar({
         $._basic_literal,
         $.function_)
       ),
+      seq($.LENGTH, $.func_args),
       seq($._ADDRESS, optional($._OF), choice(
         seq(
           choice($._PROGRAM, $._ENTRY),
@@ -2562,7 +2610,7 @@ module.exports = grammar({
 
     unstring_statement: $ => seq(
       $._UNSTRING,
-      field('x', $._identifier),
+      field('x', choice($._identifier, $.function_)),
       optional($.unstring_delimited),
       $._INTO,
       repeat1($.unstring_into_item),
@@ -2753,7 +2801,7 @@ module.exports = grammar({
       seq($.TRIM_FUNCTION, '(', $._trim_args, ')', optional($.func_refmod)),
       seq($.NUMVALC_FUNC, '(', $._numvalc_args, ')'),
       seq($.LOCALE_DT_FUNC, '(', $._locale_dt_args, ')', optional($.func_refmod)),
-      seq($.WORD, optional($.func_args)),
+      seq($.WORD, optional(seq($.func_args, optional($.func_refmod)))),
     ))),
 
     func_refmod: $ => choice(
@@ -2984,7 +3032,7 @@ module.exports = grammar({
     _EOL: $ => /[eE][oO][lL]/,
     _EOP: $ => /([aA][tT][ \t\n]+)?([eE][oO][pP]|[eE][nN][dD]-[oO][fF]-[pP][aA][gG][eE])/,
     _EOS: $ => /[eE][oO][sS]/,
-    _EQUAL: $ => /[eE][qQ][uU][aA][lL]/,
+    _EQUAL: $ => /[eE][qQ][uU][aA][lL][sS]?/,
     _EQUALS: $ => /[eE][qQ][uU][aA][lL][sS]/,
     _ERASE: $ => /[eE][rR][aA][sS][eE]/,
     _ERROR: $ => /[eE][rR][rR][oO][rR]/,
@@ -3215,6 +3263,8 @@ module.exports = grammar({
     _SIGNED_INT: $ => /[sS][iI][gG][nN][eE][dD]-[iI][nN][tT]/,
     _SIGNED_LONG: $ => /[sS][iI][gG][nN][eE][dD]-[lL][oO][nN][gG]/,
     _SIGNED_SHORT: $ => /[sS][iI][gG][nN][eE][dD]-[sS][hH][oO][rR][tT]/,
+    _FLOAT_SHORT: $ => /[fF][lL][oO][aA][tT]-[sS][hH][oO][rR][tT]/,
+    _FLOAT_LONG: $ => /[fF][lL][oO][aA][tT]-[lL][oO][nN][gG]/,
     _SIZE: $ => /[sS][iI][zZ][eE]/,
     _SIZE_ERROR: $ => /[sS][iI][zZ][eE]-[eE][rR][rR][oO][rR]/,
     _SORT: $ => /[sS][oO][rR][tT]/,
@@ -3287,7 +3337,7 @@ module.exports = grammar({
     _WHEN_COMPILED_FUNC: $ => /[wW][hH][eE][nN]-[cC][oO][mM][pP][iI][lL][eE][dD]-[fF][uU][nN][cC]/,
     _WHEN_OTHER: $ => /[wW][hH][eE][nN][ \t\n]+[oO][tT][hH][eE][rR]/,
     _WITH: $ => /[wW][iI][tT][hH]/,
-    _WORD: $ => /([0-9][a-zA-Z0-9-]*[a-zA-Z][a-zA-Z0-9-]*)|([a-zA-Z][a-zA-Z0-9-]*)/,
+    _WORD: $ => /([0-9][a-zA-Z0-9_-]*[a-zA-Z][a-zA-Z0-9_-]*)|([a-zA-Z][a-zA-Z0-9_-]*)/,
     _WORDS: $ => /[wW][oO][rR][dD][sS]/,
     _WORKING_STORAGE: $ => /[wW][oO][rR][kK][iI][nN][gG]-[sS][tT][oO][rR][aA][gG][eE]/,
     _YYYYDDD: $ => /[yY][yY][yY][yY][dD][dD][dD]/,
@@ -3667,6 +3717,8 @@ module.exports = grammar({
     SIGNED_INT: $ => $._SIGNED_INT,
     SIGNED_LONG: $ => $._SIGNED_LONG,
     SIGNED_SHORT: $ => $._SIGNED_SHORT,
+    FLOAT_SHORT: $ => $._FLOAT_SHORT,
+    FLOAT_LONG: $ => $._FLOAT_LONG,
     SIZE: $ => $._SIZE,
     //SIZE_ERROR: $ => $._SIZE_ERROR,
     SORT: $ => $._SORT,
@@ -3754,7 +3806,7 @@ module.exports = grammar({
 
     COMPUTATIONAL: $ => $._COMPUTATIONAL,
     _COMPUTATIONAL: $ => /[cC][oO][mM][pP][uU][tT][aA][tT][iI][oO][nN][aA][lL]/,
-    _NOT_EQUAL: $ => /(!=)|([nN][oO][tT][ \t]+(([eE][qQ][uU][aA][lL])|=))/,
+    _NOT_EQUAL: $ => /(!=)|([nN][oO][tT][ \t\r\n]+(([eE][qQ][uU][aA][lL][sS]?)|=))/,
     _NOT_LESS: $ => /([nN][oO][tT][ \t]+(<|[lL][eE][sS][sS]))/,
     _NOT_GREATER: $ => /([nN][oO][tT][ \t]+(>|[gG][rR][eE][aA][tT][eE][rR]))/,
 
@@ -3768,15 +3820,15 @@ module.exports = grammar({
     NOT_NEGATIVE: $ => /[nN][oO][tT][ \t]+[nN][eE][gG][aA][tT][iI][vV][eE]/,
     NOT_ZERO: $ => /[nN][oO][tT][ \t]+[zZ][eE][rR][oO]/,
     AND_LT: $ => /[aA][nN][dD][ \t]+(<|[lL][eE][sS][sS][ \t]+[tT][hH][aA][nN])/,
-    AND_LE: $ => /[aA][nN][dD][ \t]+(<=|[nN][oO][tT][ \t]+(>|[gG][rR][eE][aA][tT][eE][rR][ \t]+[tT][hH][aA][nN]))/,
+    AND_LE: $ => /[aA][nN][dD][ \t]+(<[ \t]+[oO][rR][ \t]+(=|[eE][qQ][uU][aA][lL]([ \t]+[tT][oO])?)|<=|[nN][oO][tT][ \t]+(>|[gG][rR][eE][aA][tT][eE][rR][ \t]+[tT][hH][aA][nN]))/,
     AND_GT: $ => /[aA][nN][dD][ \t]+(>|[gG][rR][eE][aA][tT][eE][rR][ \t]+[tT][hH][aA][nN])/,
-    AND_GE: $ => /[aA][nN][dD][ \t]+(>=|[nN][oO][tT][ \t]+(<|[lL][eE][sS][sS][ \t]+[tT][hH][aA][nN]))/,
+    AND_GE: $ => /[aA][nN][dD][ \t]+(>[ \t]+[oO][rR][ \t]+(=|[eE][qQ][uU][aA][lL]([ \t]+[tT][oO])?)|>=|[nN][oO][tT][ \t]+(<|[lL][eE][sS][sS][ \t]+[tT][hH][aA][nN]))/,
     AND_EQ: $ => /[aA][nN][dD][ \t]+(=|[eE][qQ][uU][aA][lL]([ \t]+[tT][oO])?)/,
     AND_NE: $ => /[aA][nN][dD][ \t]+(!=|[nN][oO][tT][ \t]+[eE][qQ][uU][aA][lL]([ \t]+[tT][oO])?)/,
     OR_LT: $ => /[oO][rR][ \t]+(<|[lL][eE][sS][sS][ \t]+[tT][hH][aA][nN])/,
-    OR_LE: $ => /[oO][rR][ \t]+(<=|[nN][oO][tT][ \t]+(>|[gG][rR][eE][aA][tT][eE][rR][ \t]+[tT][hH][aA][nN]))/,
+    OR_LE: $ => /[oO][rR][ \t]+(<[ \t]+[oO][rR][ \t]+(=|[eE][qQ][uU][aA][lL]([ \t]+[tT][oO])?)|<=|[nN][oO][tT][ \t]+(>|[gG][rR][eE][aA][tT][eE][rR][ \t]+[tT][hH][aA][nN]))/,
     OR_GT: $ => /[oO][rR][ \t]+(>|[gG][rR][eE][aA][tT][eE][rR][ \t]+[tT][hH][aA][nN])/,
-    OR_GE: $ => /[oO][rR][ \t]+(>=|[nN][oO][tT][ \t]+(<|[lL][eE][sS][sS][ \t]+[tT][hH][aA][nN]))/,
+    OR_GE: $ => /[oO][rR][ \t]+(>[ \t]+[oO][rR][ \t]+(=|[eE][qQ][uU][aA][lL]([ \t]+[tT][oO])?)|>=|[nN][oO][tT][ \t]+(<|[lL][eE][sS][sS][ \t]+[tT][hH][aA][nN]))/,
     OR_EQ: $ => /[oO][rR][ \t]+(=|[eE][qQ][uU][aA][lL]([ \t]+[tT][oO])?)/,
     OR_NE: $ => /[oO][rR][ \t]+(!=|[nN][oO][tT][ \t]+[eE][qQ][uU][aA][lL]([ \t]+[tT][oO])?)/,
   }

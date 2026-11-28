@@ -470,6 +470,16 @@
     "fields": {}
   },
   {
+    "type": "FLOAT_LONG",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "FLOAT_SHORT",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "FOREGROUND_COLOR",
     "named": true,
     "fields": {}
@@ -1285,6 +1295,10 @@
             "named": true
           },
           {
+            "type": "func_args",
+            "named": true
+          },
+          {
             "type": "function_",
             "named": true
           },
@@ -1403,6 +1417,10 @@
             "named": true
           },
           {
+            "type": "func_args",
+            "named": true
+          },
+          {
             "type": "function_",
             "named": true
           },
@@ -1487,6 +1505,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -1508,6 +1530,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -1579,6 +1605,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -1608,6 +1638,10 @@
           },
           {
             "type": "arithmetic_x",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -2145,6 +2179,10 @@
           "named": true
         },
         {
+          "type": "LENGTH",
+          "named": true
+        },
+        {
           "type": "LOW_VALUE",
           "named": true
         },
@@ -2170,6 +2208,10 @@
         },
         {
           "type": "ZEROS",
+          "named": true
+        },
+        {
+          "type": "func_args",
           "named": true
         },
         {
@@ -2487,6 +2529,10 @@
           "named": true
         },
         {
+          "type": "LENGTH",
+          "named": true
+        },
+        {
           "type": "LOW_VALUE",
           "named": true
         },
@@ -2520,6 +2566,10 @@
         },
         {
           "type": "by_value",
+          "named": true
+        },
+        {
+          "type": "func_args",
           "named": true
         },
         {
@@ -3213,7 +3263,7 @@
       },
       "is_global": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "GLOBAL",
@@ -3321,6 +3371,7 @@
   {
     "type": "copy_statement",
     "named": true,
+    "extra": true,
     "fields": {
       "book": {
         "multiple": false,
@@ -3763,6 +3814,10 @@
           "named": true
         },
         {
+          "type": "LENGTH",
+          "named": true
+        },
+        {
           "type": "LOW_VALUE",
           "named": true
         },
@@ -3800,6 +3855,10 @@
         },
         {
           "type": "at_line_column",
+          "named": true
+        },
+        {
+          "type": "func_args",
           "named": true
         },
         {
@@ -3907,6 +3966,10 @@
           },
           {
             "type": "div_exp",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -4028,6 +4091,10 @@
             "named": true
           },
           {
+            "type": "func_args",
+            "named": true
+          },
+          {
             "type": "function_",
             "named": true
           },
@@ -4112,6 +4179,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -4133,6 +4204,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -4204,6 +4279,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -4229,6 +4308,10 @@
           },
           {
             "type": "arithmetic_x",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -4300,6 +4383,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -4321,6 +4408,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -4386,21 +4477,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "type": "end_function",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "program_name",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -4597,6 +4673,10 @@
           "named": true
         },
         {
+          "type": "LENGTH",
+          "named": true
+        },
+        {
           "type": "LOW_VALUE",
           "named": true
         },
@@ -4710,6 +4790,10 @@
         },
         {
           "type": "expr",
+          "named": true
+        },
+        {
+          "type": "func_args",
           "named": true
         },
         {
@@ -5054,6 +5138,10 @@
           "named": true
         },
         {
+          "type": "func_args",
+          "named": true
+        },
+        {
           "type": "function_",
           "named": true
         },
@@ -5162,6 +5250,10 @@
         },
         {
           "type": "div_exp",
+          "named": true
+        },
+        {
+          "type": "func_args",
           "named": true
         },
         {
@@ -5395,28 +5487,19 @@
     }
   },
   {
-    "type": "function_division",
+    "type": "ge",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
-      "required": true,
+      "multiple": false,
+      "required": false,
       "types": [
         {
-          "type": "as_literal",
-          "named": true
-        },
-        {
-          "type": "program_name",
+          "type": "OR_EQ",
           "named": true
         }
       ]
     }
-  },
-  {
-    "type": "ge",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "global_clause",
@@ -5576,6 +5659,10 @@
           "named": true
         },
         {
+          "type": "is_recursive",
+          "named": true
+        },
+        {
           "type": "program_name",
           "named": true
         },
@@ -5662,6 +5749,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -5683,6 +5774,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -6031,6 +6126,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -6052,6 +6151,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -6471,6 +6574,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -6492,6 +6599,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -6579,6 +6690,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -6600,6 +6715,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -6645,6 +6764,11 @@
         ]
       }
     }
+  },
+  {
+    "type": "is_recursive",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "justified_clause",
@@ -6718,7 +6842,17 @@
   {
     "type": "le",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "OR_EQ",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "linage_bottom",
@@ -7298,6 +7432,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -7319,6 +7457,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -7423,6 +7565,10 @@
           },
           {
             "type": "div_exp",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -7541,6 +7687,10 @@
           },
           {
             "type": "div_exp",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -7683,6 +7833,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -7704,6 +7858,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -7765,6 +7923,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -7790,6 +7952,10 @@
           },
           {
             "type": "arithmetic_x",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -7904,6 +8070,10 @@
           },
           {
             "type": "div_exp",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -8416,6 +8586,169 @@
     }
   },
   {
+    "type": "partial_expr",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "ALL",
+          "named": true
+        },
+        {
+          "type": "AND_EQ",
+          "named": true
+        },
+        {
+          "type": "AND_GE",
+          "named": true
+        },
+        {
+          "type": "AND_GT",
+          "named": true
+        },
+        {
+          "type": "AND_LE",
+          "named": true
+        },
+        {
+          "type": "AND_LT",
+          "named": true
+        },
+        {
+          "type": "AND_NE",
+          "named": true
+        },
+        {
+          "type": "HIGH_VALUE",
+          "named": true
+        },
+        {
+          "type": "LENGTH",
+          "named": true
+        },
+        {
+          "type": "LOW_VALUE",
+          "named": true
+        },
+        {
+          "type": "OR_EQ",
+          "named": true
+        },
+        {
+          "type": "OR_GE",
+          "named": true
+        },
+        {
+          "type": "OR_GT",
+          "named": true
+        },
+        {
+          "type": "OR_LE",
+          "named": true
+        },
+        {
+          "type": "OR_LT",
+          "named": true
+        },
+        {
+          "type": "OR_NE",
+          "named": true
+        },
+        {
+          "type": "QUOTE",
+          "named": true
+        },
+        {
+          "type": "SPACE",
+          "named": true
+        },
+        {
+          "type": "TOK_NULL",
+          "named": true
+        },
+        {
+          "type": "ZERO",
+          "named": true
+        },
+        {
+          "type": "ZEROS",
+          "named": true
+        },
+        {
+          "type": "eq",
+          "named": true
+        },
+        {
+          "type": "func_args",
+          "named": true
+        },
+        {
+          "type": "function_",
+          "named": true
+        },
+        {
+          "type": "ge",
+          "named": true
+        },
+        {
+          "type": "gt",
+          "named": true
+        },
+        {
+          "type": "h_string",
+          "named": true
+        },
+        {
+          "type": "le",
+          "named": true
+        },
+        {
+          "type": "linage_counter",
+          "named": true
+        },
+        {
+          "type": "lt",
+          "named": true
+        },
+        {
+          "type": "n_string",
+          "named": true
+        },
+        {
+          "type": "ne",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "qualified_word",
+          "named": true
+        },
+        {
+          "type": "refmod",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "subref",
+          "named": true
+        },
+        {
+          "type": "x_string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "perform_option",
     "named": true,
     "fields": {
@@ -8604,6 +8937,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -8625,6 +8962,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -8686,6 +9027,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -8707,6 +9052,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -8883,6 +9232,10 @@
             "named": true
           },
           {
+            "type": "func_args",
+            "named": true
+          },
+          {
             "type": "function_",
             "named": true
           },
@@ -9007,6 +9360,10 @@
             "named": true
           },
           {
+            "type": "func_args",
+            "named": true
+          },
+          {
             "type": "function_",
             "named": true
           },
@@ -9122,6 +9479,10 @@
           },
           {
             "type": "div_exp",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -10278,6 +10639,10 @@
         },
         {
           "type": "div_exp",
+          "named": true
+        },
+        {
+          "type": "func_args",
           "named": true
         },
         {
@@ -11482,6 +11847,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -11503,6 +11872,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -11662,6 +12035,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -11683,6 +12060,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -12146,6 +12527,7 @@
   {
     "type": "start",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -12255,6 +12637,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -12276,6 +12662,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -12337,6 +12727,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -12358,6 +12752,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -12500,6 +12898,10 @@
           "named": true
         },
         {
+          "type": "LENGTH",
+          "named": true
+        },
+        {
           "type": "LOW_VALUE",
           "named": true
         },
@@ -12525,6 +12927,10 @@
         },
         {
           "type": "ZEROS",
+          "named": true
+        },
+        {
+          "type": "func_args",
           "named": true
         },
         {
@@ -12675,6 +13081,10 @@
             "named": true
           },
           {
+            "type": "func_args",
+            "named": true
+          },
+          {
             "type": "function_",
             "named": true
           },
@@ -12793,6 +13203,10 @@
             "named": true
           },
           {
+            "type": "func_args",
+            "named": true
+          },
+          {
             "type": "function_",
             "named": true
           },
@@ -12905,6 +13319,10 @@
           "named": true
         },
         {
+          "type": "func_args",
+          "named": true
+        },
+        {
           "type": "function_",
           "named": true
         },
@@ -12988,6 +13406,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -13013,6 +13435,10 @@
           },
           {
             "type": "arithmetic_x",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -13084,6 +13510,10 @@
             "named": true
           },
           {
+            "type": "LENGTH",
+            "named": true
+          },
+          {
             "type": "LOW_VALUE",
             "named": true
           },
@@ -13105,6 +13535,10 @@
           },
           {
             "type": "ZEROS",
+            "named": true
+          },
+          {
+            "type": "func_args",
             "named": true
           },
           {
@@ -13395,6 +13829,10 @@
         "required": true,
         "types": [
           {
+            "type": "function_",
+            "named": true
+          },
+          {
             "type": "qualified_word",
             "named": true
           },
@@ -13522,6 +13960,14 @@
         },
         {
           "type": "DISPLAY",
+          "named": true
+        },
+        {
+          "type": "FLOAT_LONG",
+          "named": true
+        },
+        {
+          "type": "FLOAT_SHORT",
           "named": true
         },
         {
@@ -13868,6 +14314,10 @@
         },
         {
           "type": "expr",
+          "named": true
+        },
+        {
+          "type": "partial_expr",
           "named": true
         }
       ]
@@ -14312,6 +14762,10 @@
     "named": false
   },
   {
+    "type": "<>",
+    "named": false
+  },
+  {
     "type": "=",
     "named": false
   },
@@ -14573,7 +15027,8 @@
   },
   {
     "type": "comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "comment_entry",

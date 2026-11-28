@@ -210,3 +210,47 @@ evaluate when also
       (END_EVALUATE)
       (period)
       (paragraph_header))))
+
+====================================
+when with a comparison and no subject
+====================================
+       identification division.
+       program-id. a.
+       procedure division.
+           evaluate x
+           when <= 1.0
+               display "a"
+           when > 5 and < or equal to 10
+               display "b"
+           end-evaluate.
+---
+
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (procedure_division
+      (evaluate_header
+        (evaluate_subject
+          (expr
+            (qualified_word
+              (WORD)))))
+      (when
+        (partial_expr
+          (le)
+          (number
+            (decimal))))
+      (display_statement
+        (string))
+      (when
+        (partial_expr
+          (gt)
+          (number
+            (integer))
+          (AND_LE)
+          (number
+            (integer))))
+      (display_statement
+        (string))
+      (END_EVALUATE)
+      (period))))

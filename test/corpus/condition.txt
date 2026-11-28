@@ -1,0 +1,58 @@
+====================================
+not equal with <>, equals and not equals
+====================================
+       identification division.
+       program-id. a.
+       procedure division.
+           if a <> b and c equals d and e not equals f
+               display "a"
+           end-if.
+           if a is not
+               equal to b
+               display "b"
+           end-if.
+---
+
+(start
+  (program_definition
+    (identification_division
+      (program_name))
+    (procedure_division
+      (if_header
+        (expr
+          (expr
+            (expr
+              (qualified_word
+                (WORD))
+              (ne)
+              (qualified_word
+                (WORD)))
+            (AND)
+            (expr
+              (qualified_word
+                (WORD))
+              (eq)
+              (qualified_word
+                (WORD))))
+          (AND)
+          (expr
+            (qualified_word
+              (WORD))
+            (ne)
+            (qualified_word
+              (WORD)))))
+      (display_statement
+        (string))
+      (END_IF)
+      (period)
+      (if_header
+        (expr
+          (qualified_word
+            (WORD))
+          (ne)
+          (qualified_word
+            (WORD))))
+      (display_statement
+        (string))
+      (END_IF)
+      (period))))
